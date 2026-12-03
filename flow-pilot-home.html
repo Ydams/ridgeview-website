@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>FlowPilot | AI-Powered Business Operations</title>
+        <meta name="description" content="FlowPilot helps you detect discrepancies, investigate business issues and automate routine operations, giving you better control over your transactions, suppliers and business records."/>
+        <meta name="robots" content="index, follow"/>
+        <link rel="canonical" href="https://ridgeviewinnovations.com/flow-pilot"/>
+
+        <meta property="og:type" content="website"/>
+        <meta property="og:site_name" content="Ridgeview Innovations Hub Ltd"/>
+        <meta property="og:title" content="FlowPilot | AI-Powered Business Operations"/>
+        <meta property="og:description" content="Detect discrepancies, investigate business issues and approve actions with confidence."/>
+        <meta property="og:url" content="https://ridgeviewinnovations.com/flow-pilot"/>
+        <meta property="og:image" content="https://ridgeviewinnovations.com/Neural%20Leaf.png"/>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+        <link rel="stylesheet" href="assets/flow-pilothome.css"/>
+    </head>
+    <body id="top">
+        <a class="skip" href="#main">Skip to content</a>
+
+        <!-- Icon sprite -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></symbol>
+            <symbol id="i-scantext" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></symbol>
+            <symbol id="i-scansearch" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></symbol>
+            <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M14 14h2v2h-2z"/></symbol>
+            <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/><path d="M9 12h3"/><path d="M12 9h3"/></symbol>
+            <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+            <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+            <symbol id="i-badge" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+            <symbol id="i-filesp" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v7"/><path d="M14 2l6 6v12a2 2 0 0 1-2 2h-5"/><path d="M14 2v6h6"/><path d="M6 14l.9 2.1L9 17l-2.1.9L6 20l-.9-2.1L3 17l2.1-.9z"/></symbol>
+            <symbol id="i-boxes" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M7 11v2a2 2 0 0 0 2 2h4"/></symbol>
+            <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h16"/><path d="m16 4 4 4-4 4"/><path d="M20 16H4"/><path d="m8 12-4 4 4 4"/></symbol>
+            <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 17v-3"/><path d="M10 17v-6"/><path d="M15 17v-4"/><path d="M20 17V9"/><path d="m4 10 5-3 4 3 7-5"/></symbol>
+            <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+            <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/><path d="M22 8c0-2.3-.8-4.3-2-6"/></symbol>
+            <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+            <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+            <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+            <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+            <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+            <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></symbol>
+        </svg>
+
+    <!-- ============ Header ============ -->
+    <header class="hd">
+        <div class="wrap hd-in">
+            <a href="#top" class="logo" aria-label="FlowPilot home">FlowPilot</a>
+            <nav class="hd-links" aria-label="Main">
+            <a href="#features">Product</a>
+            <a href="#solution">Solutions</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#resources">Resources</a>
+            </nav>
+            <div class="hd-cta">
+            <a href="contact" class="btn btn-fill">Get Started</a>
+            <a href="#login" class="btn btn-line">Login</a>
+            </div>
+            <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+            <svg class="ic"><use href="#i-menu"/></svg>
+            </button>
+        </div>
+        <div class="menu" id="menu">
+            <a href="#features">Product</a>
+            <a href="#solution">Solutions</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#resources">Resources</a>
+            <a href="contact" class="btn btn-fill">Get Started</a>
+            <a href="#login" class="btn btn-line">Login</a>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- ============ Hero ============ -->
+        <section class="hero">
+        <div class="wrap">
+            <div class="hero-pill"><span class="pill">AI - Powered Business Operations</span></div>
+            <div class="hero-grid">
+            <div>
+                <h1>Your Business <span>Operations</span>. Under Control</h1>
+                <p class="hero-p">FlowPilot helps you detect discrepancies, investigate business issues and automate routine operations, giving you better control over your transactions, suppliers and business records.</p>
+                <div class="hero-btns">
+                <a href="#how-it-works" class="btn btn-line d-only">See how it works</a>
+                <a href="#features" class="btn btn-fill">Explore FlowPilot</a>
+                <a href="#how-it-works" class="btn btn-line m-only">See how it works</a>
+                </div>
+                <p class="hero-tag d-only">Automate Smarter. Operate Better.</p>
+            </div>
+
+            <!-- Desktop dashboard mock -->
+            <div class="dash d-only" role="img" aria-label="FlowPilot dashboard showing documents processed, issues detected, issues resolved, recent discrepancies and an AI investigation insight">
+                <div class="dash-top">
+                <span class="dash-brand">FlowPilot</span>
+                <span class="dash-search">Search transactions</span>
+                <span class="dash-user"><span class="avatar"></span><span>Adeshola Adebanjo<b>Admin</b></span></span>
+                </div>
+                <div class="dash-body">
+                <div class="dash-side">
+                    <h4>Workspace</h4>
+                    <ul>
+                    <li class="on"><svg class="ic"><use href="#i-grid"/></svg>Overview</li>
+                    <li><svg class="ic"><use href="#i-swap"/></svg>Transaction</li>
+                    <li><svg class="ic"><use href="#i-file"/></svg>Documents</li>
+                    <li><svg class="ic"><use href="#i-truck"/></svg>Suppliers</li>
+                    <li><svg class="ic"><use href="#i-clip"/></svg>Approvals</li>
+                    <li><svg class="ic"><use href="#i-chart"/></svg>Reports</li>
+                    </ul>
+                </div>
+                <div class="dash-main">
+                    <h3>Good morning, Adeshola</h3>
+                    <p class="dash-sub">Here's what's happening across your business today.</p>
+                    <div class="stats">
+                    <div class="stat s1"><small>Documents Processed</small><strong>248</strong><span>+12% this month</span></div>
+                    <div class="stat s2"><small>Issues Detected</small><strong>12</strong><span>4 need attention</span></div>
+                    <div class="stat s3"><small>Issues Resolved</small><strong>08</strong><span>67% resolution rate</span></div>
+                    </div>
+                    <div class="tbl-card">
+                    <h4>Recent Discrepancies</h4>
+                    <p class="dash-sub">Issues identified across your transactions</p>
+                    <table class="mini">
+                        <thead><tr><th>Records</th><th>Suppliers</th><th>Issue</th><th>Amount</th><th>Status</th></tr></thead>
+                        <tbody>
+                        <tr><td>01</td><td>Prime Foods</td><td>Duplicate invoice</td><td>₦85,000.00</td><td><span class="tag red">Flagged</span></td></tr>
+                        <tr><td>02</td><td>Lagos Supply</td><td>Under Delivery</td><td>₦42,000.00</td><td><span class="tag yel">Review</span></td></tr>
+                        <tr><td>03</td><td>Metro Traders</td><td>Price Mismatch</td><td>₦18,500.00</td><td><span class="tag red">Flagged</span></td></tr>
+                        </tbody>
+                    </table>
+                    </div>
+                    <div class="insight">
+                    <h5>✦ AI INVESTIGATION INSIGHT</h5>
+                    <strong>Under-delivery detected from Lagos Supply.</strong>
+                    Purchase order: 100 cartons. Delivery note: 80 cartons. Potential shortage: 20 cartons.
+                    <em>Recommended: Request supplier clarification before approving payment.</em>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <!-- Mobile overview card -->
+            <div class="ov m-only">
+                <h3>Operations Overview</h3>
+                <p>Your business activity at a glance</p>
+                <div class="ov-stats">
+                <div class="ov-stat"><small>Documents processed</small><strong>124</strong><span class="g">This month</span></div>
+                <div class="ov-stat"><small>Open discrepancies</small><strong>05</strong><span class="o">This month</span></div>
+                </div>
+                <div class="ov-list">
+                <div class="hd2"><b>Recent Activity</b><span>Status</span></div>
+                <div><b style="font-weight:500">PO-1032 Reconciliation</b><span>Completed</span></div>
+                <div><b style="font-weight:500">Invoice INV-2048</b><span>Review needed</span></div>
+                <div><b style="font-weight:500">Delivery DN-087</b><span>Processing</span></div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- ============ Problem / Challenge ============ -->
+        <section class="sec bg-soft" id="problem">
+        <div class="wrap">
+            <div class="d-only">
+            <p class="eyebrow">The Problem</p>
+            <h2 class="h2" style="max-width:760px">Small Business Errors Can Create Big Operational Losses.</h2>
+            <p class="lead">From duplicate invoices to supplier discrepancies, small operational mistakes can quietly drain business resources</p>
+            <div class="cards3">
+                <article class="card"><h3>Duplicate Invoices</h3><p>Suppliers submit the same invoice more than once, creating the risk of duplicate payments and financial losses.</p></article>
+                <article class="card"><h3>Under-delivery</h3><p>Businesses pay for goods they ordered without realising that the supplier delivered fewer quantities.</p></article>
+                <article class="card"><h3>Payment Mismatches</h3><p>Payments, invoices and purchase records don't always align, making reconciliation difficult.</p></article>
+            </div>
+            </div>
+            <div class="m-only">
+            <p class="eyebrow">The Challenge</p>
+            <h2 class="h2 k">Business operations shouldn't be this complicated.</h2>
+            <p class="lead">Growing businesses handle invoices, purchase orders, deliveries and payments every day. When these processes are disconnected, small errors become costly problems.</p>
+            <div class="stack">
+                <article class="mcard"><h3>Document errors</h3><p>Missing details and mismatched records make verification difficult.</p></article>
+                <article class="mcard"><h3>Disconnected workflows</h3><p>Teams spend time comparing documents across different processes.</p></article>
+                <article class="mcard"><h3>Delayed resolutions</h3><p>Unresolved discrepancies can delay decisions and payments.</p></article>
+            </div>
+            <p class="result">The result? More manual work, less visibility and slower decisions.</p>
+            </div>
+        </div>
+        </section>
+
+        <!-- ============ Meet FlowPilot ============ -->
+        <section class="sec" id="solution" style="background:#fff">
+        <div class="wrap">
+            <div class="meet-grid d-only">
+            <div>
+                <p class="eyebrow">Introducing FlowPilot</p>
+                <h2 class="h2" style="max-width:500px">Meet FlowPilot: Your AI Operations Partner.</h2>
+                <p class="lead">FlowPilot helps businesses move beyond identifying operational problems. It analyses records, investigates discrepancies and recommends practical solutions to keep business operations running smoothly.</p>
+                <ul class="checks">
+                <li><span class="dot"><svg class="ic"><use href="#i-check"/></svg></span>Understand what went wrong</li>
+                <li><span class="dot"><svg class="ic"><use href="#i-check"/></svg></span>Get intelligent recommendations</li>
+                <li><span class="dot"><svg class="ic"><use href="#i-check"/></svg></span>Approve actions with confidence</li>
+                </ul>
+            </div>
+            <div class="panel">
+                <h3>How FlowPilot helps</h3>
+                <p>From identifying issues to recommending solutions.</p>
+                <div class="how-card"><svg class="ic"><use href="#i-qr"/></svg><div><h4>01 — Detect</h4><p>Identify duplicate invoices, pricing errors and unmatched transactions.</p></div></div>
+                <div class="how-card"><svg class="ic"><use href="#i-brain"/></svg><div><h4>02 — Investigate</h4><p>Compare supporting records to understand the possible cause of each issue.</p></div></div>
+                <div class="how-card"><svg class="ic" style="fill:var(--fp-blue);stroke:#fff"><use href="#i-badge"/></svg><div><h4>03 — Resolve with approval</h4><p>Recommend corrective actions and let business owners authorise important changes.</p></div></div>
+            </div>
+            </div>
+            <div class="m-only">
+            <p class="eyebrow">Introducing FlowPilot</p>
+            <h2 class="h2 k">Meet FlowPilot: Your AI Operations Partner.</h2>
+            <p class="lead">FlowPilot helps businesses move beyond identifying operational problems. It analyses records, investigates discrepancies and recommends practical solutions to keep business operations running smoothly.</p>
+            <div class="stack">
+                <article class="mcard"><h3>Understand your documents</h3><p>Extract and organise information from invoices, purchase orders and delivery notes.</p></article>
+                <article class="mcard"><h3>Find issues faster</h3><p>Identify mismatches and investigate the reasons behind discrepancies.</p></article>
+                <article class="mcard"><h3>Stay in control</h3><p>Review recommendations and approve important actions before they happen.</p></article>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- ============ How it works ============ -->
+        <section class="sec bg-soft" id="how-it-works">
+        <div class="wrap">
+            <div class="d-only">
+            <p class="eyebrow">How it works</p>
+            <h2 class="h2 k" style="font-size:40px">From Business Records to Resolved Issues.</h2>
+            <p class="lead" style="max-width:740px">FlowPilot transforms everyday business records into actionable insights through an intelligent, controlled workflow.</p>
+            <ol class="track" id="track" tabindex="0" aria-label="FlowPilot workflow steps, scroll sideways to see more">
+                <li class="step"><b>01</b><h3>Upload</h3><svg class="ic"><use href="#i-upload"/></svg><p>Add invoices, purchase orders, delivery notes and payment records.</p></li>
+                <li class="step"><b>02</b><h3>Analyse</h3><svg class="ic"><use href="#i-scantext"/></svg><p>Add invoices, purchase orders, delivery notes and payment records.</p></li>
+                <li class="step"><b>03</b><h3>Detect</h3><svg class="ic"><use href="#i-scansearch"/></svg><p>Identify discrepancies, errors and inconsistencies.</p></li>
+                <li class="step"><b>04</b><h3>Analyse</h3><svg class="ic"><use href="#i-brain"/></svg><p>Add invoices, purchase orders, delivery notes and payment records.</p></li>
+                <li class="step"><b>05</b><h3>Recommend</h3><svg class="ic"><use href="#i-bulb"/></svg><p>Suggest appropriate corrective actions.</p></li>
+                <li class="step on"><b>06</b><h3>Approve &amp; Execute</h3><svg class="ic"><use href="#i-shield"/></svg><p>Suggest appropriate corrective actions.</p></li>
+                <li class="step on"><b>07</b><h3>Verify</h3><svg class="ic"><use href="#i-badge"/></svg><p>Check whether approved actions actually resolve issues.</p></li>
+            </ol>
+            <div class="pager" id="pager">
+                <button type="button" class="on" aria-label="Show first steps"></button>
+                <button type="button" aria-label="Show last steps"></button>
+            </div>
+            <p class="control">You stay in control. FlowPilot does the operational heavy lifting.</p>
+            <p class="control-sub">Important business actions remain subject to your review and approval.</p>
+            </div>
+            <div class="m-only">
+            <p class="eyebrow">How it works</p>
+            <h2 class="h2 k">From documents to better decisions.</h2>
+            <p class="lead">FlowPilot brings your operational information into one structured workflow, helping your team identify issues and take informed action.</p>
+            <ol class="msteps">
+                <li class="mstep"><i>01</i><div><h3>Upload documents</h3><p>Bring invoices, purchase orders and delivery notes into one workflow.</p></div></li>
+                <li class="mstep"><i>02</i><div><h3>AI processes information</h3><p>FlowPilot extracts relevant details and organises the document data.</p></div></li>
+                <li class="mstep"><i>03</i><div><h3>Investigate discrepancies</h3><p>Compare records, identify mismatches and understand possible causes.</p></div></li>
+                <li class="mstep"><i>04</i><div><h3>Review and take action</h3><p>Review recommendations, approve important actions and track resolution.</p></div></li>
+            </ol>
+            <p class="result">FlowPilot keeps your team informed at every stage, with important decisions remaining under your control.</p>
+            </div>
+        </div>
+        </section>
+
+        <!-- ============ Features ============ -->
+        <section class="sec" id="features" style="background:#fff">
+        <div class="wrap">
+            <div class="d-only">
+            <p class="eyebrow">Powerful Features</p>
+            <h2 class="h2 k" style="font-size:40px">Everything You Need to Stay in Control.</h2>
+            <p class="lead" style="max-width:920px">From document processing to supplier management, FlowPilot brings your essential business operations into one intelligent workspace.</p>
+            <div class="feat-grid">
+                <article class="feat"><span class="tile"><svg class="ic"><use href="#i-filesp"/></svg></span><div><h3>01. AI Document Processing</h3><p>Extract information from invoices, purchase orders, delivery notes and payment records.</p></div></article>
+                <article class="feat"><span class="tile"><svg class="ic"><use href="#i-scansearch"/></svg></span><div><h3>02. Smart Discrepancy Detection</h3><p>Identify duplicate invoices, overbilling, under-delivery and unmatched payments.</p></div></article>
+                <article class="feat"><span class="tile"><svg class="ic"><use href="#i-brain"/></svg></span><div><h3>03. AI Investigation</h3><p>Compare supporting business records and identify possible causes of discrepancies.</p></div></article>
+                <article class="feat"><span class="tile"><svg class="ic"><use href="#i-boxes"/></svg></span><div><h3>04. Automated Resolution</h3><p>Recommend corrective actions, draft supplier messages and prepare record adjustments for approval.</p></div></article>
+                <article class="feat"><span class="tile"><svg class="ic"><use href="#i-swap"/></svg></span><div><h3>05. Transaction Reconciliation</h3><p>Match orders, invoices, delivery notes and payment records.</p></div></article>
+                <article class="feat"><span class="tile"><svg class="ic"><use href="#i-truck"/></svg></span><div><h3>06. Supplier Management</h3><p>Organise supplier information, transaction history and communication records.</p></div></article>
+                <article class="feat on"><span class="tile"><svg class="ic"><use href="#i-shield"/></svg></span><div><h3>07. Approval &amp; Action Centre</h3><p>Organise supplier information, transaction history and communication records.</p></div></article>
+                <article class="feat"><span class="tile"><svg class="ic"><use href="#i-chart"/></svg></span><div><h3>08. Reports &amp; Business Insights</h3><p>Generate reports on discrepancies, outstanding payments and supplier performance.</p></div></article>
+                <article class="feat"><span class="tile"><svg class="ic"><use href="#i-clip"/></svg></span><div><h3>09. Audit Trail</h3><p>Maintain records of detected issues, investigations, decisions and completed resolutions.</p></div></article>
+                <article class="feat"><span class="tile"><svg class="ic"><use href="#i-bell"/></svg></span><div><h3>10. Automated Alerts &amp; Follow-ups</h3><p>Match orders, invoices, delivery notes and payment records.</p></div></article>
+            </div>
+            </div>
+            <div class="m-only">
+            <p class="eyebrow">Core Capabilities</p>
+            <h2 class="h2 k">Everything you need to operate with clarity.</h2>
+            <p class="lead">From document processing to issue resolution, FlowPilot helps your team manage important operational activities in one place.</p>
+            <div class="stack">
+                <article class="mfeat"><span class="tile"><svg class="ic"><use href="#i-filesp"/></svg></span><div><h3>AI Document Processing</h3><p>Extract and organise information from invoices, purchase orders and delivery notes.</p></div></article>
+                <article class="mfeat"><span class="tile g"><svg class="ic"><use href="#i-scansearch"/></svg></span><div><h3>Discrepancy Detection</h3><p>Compare operational records and identify missing quantities, mismatched details and unusual differences.</p></div></article>
+                <article class="mfeat"><span class="tile" style="color:var(--fp-blue)"><svg class="ic"><use href="#i-boxes"/></svg></span><div><h3>Automated Investigation</h3><p>Investigate discrepancies, trace possible causes and provide recommended next steps.</p></div></article>
+                <article class="mfeat"><span class="tile g"><svg class="ic"><use href="#i-shield"/></svg></span><div><h3>Reconciliation &amp; Resolution</h3><p>Track corrective actions, review outcomes and maintain a clear record of resolved issues.</p></div></article>
+            </div>
+            <p class="result">Bring your operational processes together with greater visibility, consistency and control.</p>
+            </div>
+        </div>
+        </section>
+
+        <!-- ============ Supplier management ============ -->
+        <section class="sec bg-soft" id="suppliers">
+        <div class="wrap">
+            <div class="d-only">
+            <p class="eyebrow">Supplier Management</p>
+            <h2 class="h2 k" style="font-size:40px">Every Supplier. Every Transaction. One Clear View.</h2>
+            <p class="lead" style="max-width:900px">Keep supplier records organised, track transaction history and stay ahead of unresolved issues — all from one place.</p>
+            <div class="sup">
+                <h3>Supplier Overview</h3>
+                <div class="sup-stats">
+                <div class="sup-stat"><small>Total suppliers</small><strong>24</strong><span class="g">Registered suppliers</span></div>
+                <div class="sup-stat"><small>Open issues</small><strong>05</strong><span class="o">Requires attention</span></div>
+                </div>
+                <div class="sup-cols">
+                <div class="box">
+                    <h4>Recent Supplier Activity</h4>
+                    <table class="sup-tbl">
+                    <thead><tr><th>Supplier</th><th>Transactions</th><th>Open Issues</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>Prime Foods</td><td>18</td><td>0</td><td><span class="badge ok">Active</span></td></tr>
+                        <tr><td>Lagos Supply</td><td>12</td><td>2</td><td><span class="badge rv">Review</span></td></tr>
+                        <tr><td>Metro Traders</td><td>09</td><td>0</td><td><span class="badge ok">Active</span></td></tr>
+                        <tr><td>Greenfield Stores</td><td>15</td><td>1</td><td><span class="badge ok">Active</span></td></tr>
+                    </tbody>
+                    </table>
+                </div>
+                <div class="box prof">
+                    <small>Supplier Profile</small>
+                    <div class="prof-h"><h4>Lagos Supply</h4><span class="badge rv">Needs attention</span></div>
+                    <div class="rows">
+                    <div>Total transactions<b>12</b></div>
+                    <div>Outstanding issues<b>02</b></div>
+                    <div>Last activity<b>14 Nov 2026</b></div>
+                    </div>
+                    <p>2 discrepancies require review before payment approval.</p>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div class="m-only">
+            <p class="eyebrow">Supplier Management</p>
+            <h2 class="h2 k">Stay on top of supplier activity.</h2>
+            <p class="lead">Keep supplier records, outstanding issues and recent activity organised in one place.</p>
+            <div class="msup-stats">
+                <div class="msup-stat"><svg class="ic"><use href="#i-users"/></svg><small>Total Suppliers</small><strong>24</strong><span>Illustrative</span></div>
+                <div class="msup-stat"><svg class="ic o"><use href="#i-alert"/></svg><small>Open Issues</small><strong>05</strong><span>Needs review</span></div>
+            </div>
+            <h3 class="mh3">Recent Supplier Activity</h3>
+            <div class="mtbl">
+                <table>
+                <thead><tr><th>Supplier</th><th>Activity</th><th>Status</th></tr></thead>
+                <tbody>
+                    <tr><td>Lagos Supply</td><td>Invoice discrepancy</td><td class="rv">Review</td></tr>
+                    <tr><td>Prime Distributors</td><td>Order reconciled</td><td class="cp">Complete</td></tr>
+                    <tr><td>Metro Wholesale</td><td>Delivery pending</td><td>Pending</td></tr>
+                </tbody>
+                </table>
+            </div>
+            <div class="mprof prof">
+                <small>Supplier Profile</small>
+                <div class="prof-h"><h4>Lagos Supply</h4><span class="badge rv">Needs attention</span></div>
+                <div class="rows">
+                <div>Total transactions<b>12</b></div>
+                <div>Outstanding issues<b>02</b></div>
+                <div>Last activity<b>14 Nov 2026</b></div>
+                </div>
+                <p>2 discrepancies require review before payment approval.</p>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- ============ Trust ============ -->
+        <section class="sec bg-sky" id="trust">
+        <div class="wrap">
+            <div class="trust-grid d-only">
+            <div>
+                <span class="pill">Trusted Business Automation</span>
+                <h2 class="h2">AI handles the investigation. You stay in control.</h2>
+                <p class="lead">FlowPilot doesn't just identify problems. It investigates discrepancies and recommends corrective actions while keeping important decisions in your hands.</p>
+                <div class="tr-item"><span class="tile"><svg class="ic"><use href="#i-shield"/></svg></span><div><h3>Human approval</h3><p>Review proposed actions before execution.</p></div></div>
+                <div class="tr-item"><span class="tile"><svg class="ic"><use href="#i-clip"/></svg></span><div><h3>Complete audit trail</h3><p>Keep a record of investigations and decisions.</p></div></div>
+                <div class="tr-item"><span class="tile"><svg class="ic"><use href="#i-badge"/></svg></span><div><h3>Verified resolution</h3><p>Check whether approved actions actually resolve issues.</p></div></div>
+            </div>
+            <div class="appr" role="group" aria-label="Approval Centre example">
+                <h3>Approval Centre</h3>
+                <p>Review and manage recommended actions</p>
+                <small>PROPOSED ACTION · FP-0248</small>
+                <div class="appr-row">
+                <div><h4>Invoice discrepancy detected</h4><p>ABC Supplies · Invoice #INV-2048</p></div>
+                <span class="pend">01 Pending Review</span>
+                </div>
+                <div class="inv">
+                <h5>AI Investigation</h5>
+                <div>Purchase order<b>20 cartons</b></div>
+                <div>Delivery note<b>16 cartons</b></div>
+                <div class="diff">Quantity difference<b>04 cartons</b></div>
+                </div>
+                <div class="rec">
+                <h5>Recommended action</h5>
+                <p>A quantity mismatch was identified between the purchase order and delivery note.<br/>Prepare a supplier follow-up requesting clarification for the missing 4 cartons.</p>
+                </div>
+                <div class="appr-btns">
+                <button type="button" class="yes">Approve</button>
+                <button type="button" class="no">Reject</button>
+                </div>
+            </div>
+            </div>
+            <div class="m-only">
+            <span class="pill" style="margin-bottom:30px">Trusted Business Automation</span>
+            <p class="eyebrow">Trust &amp; Accountability</p>
+            <h2 class="h2 k">Automation you can trust. Control you can keep.</h2>
+            <p class="lead">FlowPilot combines intelligent automation with clear oversight, so your team can act confidently while staying in control of important business decisions.</p>
+            <div class="stack">
+                <article class="mt-card"><span class="tile"><svg class="ic"><use href="#i-shield"/></svg></span><div><h3>Human Approval</h3><p>Review recommendations and approve important actions before they are carried out.</p></div></article>
+                <article class="mt-card"><span class="tile g"><svg class="ic"><use href="#i-clip"/></svg></span><div><h3>Transparent Activity</h3><p>Keep a clear record of document checks, identified issues, approvals and completed actions.</p></div></article>
+                <article class="mt-card"><span class="tile o"><svg class="ic"><use href="#i-clip"/></svg></span><div><h3>Accountable Automation</h3><p>Track actions and outcomes with visibility into what happened, when it happened and why.</p></div></article>
+            </div>
+            <p class="result">Smart automation should make your team more capable, not less involved. FlowPilot keeps important decisions visible, reviewable and under your control.</p>
+            </div>
+        </div>
+        </section>
+
+        <!-- ============ Final CTA ============ -->
+        <section class="cta-wrap" id="resources">
+        <div class="wrap">
+            <div class="cta">
+            <span class="pill">Ready to work smarter?</span>
+            <h2 class="d-only">Ready to bring more clarity to your operations?</h2>
+            <h2 class="m-only">Take control of your business <span>operations.</span></h2>
+            <p class="d-only">See how FlowPilot can help your team manage business documents, investigate discrepancies and keep important decisions under control.</p>
+            <a href="#features" class="btn btn-fill d-only">Explore FlowPilot</a>
+            <a href="contact" class="btn btn-fill m-only">Get Started</a>
+            <a href="#features" class="btn btn-line m-only">Explore FlowPilot</a>
+            </div>
+        </div>
+        </section>
+
+    </main>
+
+    <!-- ============ Footer ============ -->
+    <footer class="ft">
+        <div class="wrap d-only">
+            <div class="ft-top">
+            <div class="ft-brand">
+                <b>FlowPilot</b>
+                <strong>Automate Smarter. Operate Better.</strong>
+                <p>AI-powered business operations for growing businesses. Simplify workflows, investigate discrepancies and make better-informed decisions.</p>
+            </div>
+            <div>
+                <h4>Product</h4>
+                <ul>
+                <li><a href="#top">Overview</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#features">Core Features</a></li>
+                <li><a href="#suppliers">Supplier Management</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <ul>
+                <li><a href="#solution">About FlowPilot</a></li>
+                <li><a href="contact">Contact</a></li>
+                <li><a href="#privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Get Started</h4>
+                <ul>
+                <li><a href="#features" class="hl">Explore FlowPilot</a></li>
+                <li><a href="contact">Request a Demo</a></li>
+                <li><a href="contact">Contact Our Team</a></li>
+                </ul>
+            </div>
+            </div>
+            <div class="ft-bot"><span>© 2026 FlowPilot. All rights reserved.</span><span>Built for smarter business operations.</span></div>
+        </div>
+        <div class="m-only">
+            <div class="ft-m">
+            <b>FlowPilot</b>
+            <p>Automate Smarter. Operate Better.</p>
+            <p class="d">AI-powered operations support helping growing businesses work with greater clarity, efficiency and control.</p>
+            <ul>
+                <li><a href="#top">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#solution">About FlowPilot</a></li>
+                <li><span>getflowpilot.tech</span></li>
+            </ul>
+            </div>
+            <div class="ft-bot-m">© 2026 FlowPilot. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        (function(){
+        // Mobile menu
+        var burger = document.getElementById('burger');
+        var menu = document.getElementById('menu');
+        burger.addEventListener('click', function(){
+            var open = menu.classList.toggle('open');
+            burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            burger.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+        });
+        menu.addEventListener('click', function(e){
+            if (e.target.tagName === 'A') {
+            menu.classList.remove('open');
+            burger.setAttribute('aria-expanded', 'false');
+            burger.setAttribute('aria-label', 'Open menu');
+            burger.querySelector('use').setAttribute('href', '#i-menu');
+            }
+        });
+
+        // Workflow carousel pager
+        var track = document.getElementById('track');
+        var dots = document.querySelectorAll('#pager button');
+        if (track && dots.length === 2) {
+            dots[0].addEventListener('click', function(){ track.scrollTo({left: 0, behavior: 'smooth'}); });
+            dots[1].addEventListener('click', function(){ track.scrollTo({left: track.scrollWidth, behavior: 'smooth'}); });
+            var sync = function(){
+            var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+            dots[0].classList.toggle('on', !atEnd);
+            dots[1].classList.toggle('on', atEnd);
+            };
+            track.addEventListener('scroll', sync, {passive: true});
+            sync();
+        }
+        })();
+    </script>
+    </body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>FlowPilot Sticker Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./assets/sticker.css"/>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+  <a class="brand" href=""><b>FlowPilot</b><span>Sticker Generator</span></a>
+  <nav aria-label="Main"><a href="#">Help</a><a href="#">Dashboard</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1 id="t" tabindex="-1"></h1>
+  <p class="sub" id="st"></p>
+  <ol class="steps" id="steps" aria-label="Progress">
+    <li><button type="button" data-n="1"><i>1</i>Business Brief</button></li>
+    <li><button type="button" data-n="2"><i>2</i>Generate</button></li>
+    <li><button type="button" data-n="3"><i>3</i>Edit</button></li>
+    <li><button type="button" data-n="4"><i>4</i>Download</button></li>
+  </ol>
+
+  <section data-s="1" class="card w1">
+    <h2>Business details.</h2><p class="hint">Share a few details so AI can create a sticker that represents your brand.</p>
+    <label for="f-name">Business name</label>
+    <input id="f-name" placeholder="e.g. Ade's Fashion House" autocomplete="off"/><span class="err" id="e-name"></span>
+    <label for="f-prod">Product or service</label>
+    <input id="f-prod" placeholder="e.g. Women's clothing, catering, beauty services" autocomplete="off"/><span class="err" id="e-prod"></span>
+    <label for="f-desc">Describe your business.</label>
+    <textarea id="f-desc" rows="3" placeholder="Tell us what your business offers and what makes it special…"></textarea>
+    <label for="f-aud">Target audience</label>
+    <input id="f-aud" placeholder="e.g. Young professionals, families, students" autocomplete="off"/>
+    <label for="f-msg">Advertising message</label>
+    <textarea id="f-msg" rows="3" placeholder="e.g. Get 20% off your first purchase. Shop today!"></textarea><span class="err" id="e-msg"></span>
+    <fieldset class="sty"><legend>Choose a design style</legend>
+      <label><input type="radio" name="sty" value="modern" checked/><span>Modern</span></label>
+      <label><input type="radio" name="sty" value="playful"/><span>Playful</span></label>
+      <label><input type="radio" name="sty" value="minimal"/><span>Minimal</span></label>
+    </fieldset>
+    <button type="button" class="btn blue full" id="gen">Generate Sticker</button>
+    <p class="note">You can review and edit your sticker before downloading.</p>
+  </section>
+
+  <section data-s="2" class="card w2" hidden>
+    <h2 class="c">Creating your sticker…</h2>
+    <p class="hint c">FlowPilot is generating creative sticker concepts based on your business information.</p>
+    <div class="orb" aria-hidden="true"><i class="o1"></i><i class="o2"></i></div>
+    <div class="pb" id="pb" role="progressbar" aria-label="Sticker generation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="pf"></span></div>
+    <p class="pct" id="pp">0% complete</p>
+    <p class="hint c" id="ps" aria-live="polite"></p>
+    <p class="foot">Please keep this window open while your sticker is being generated.</p>
+  </section>
+
+  <section data-s="3" hidden>
+    <div class="g2">
+      <div class="card stage"><div class="cv"><canvas id="ecv" aria-label="Sticker preview"></canvas></div></div>
+      <div>
+        <div class="card ed">
+          <h2>Edit your design</h2>
+          <label for="e-n" class="m">Business name</label><input id="e-n" autocomplete="off"/>
+          <label for="e-h" class="m">Promotional headline</label><input id="e-h" autocomplete="off"/>
+          <label for="e-d" class="m">Promotional description</label><textarea id="e-d" rows="3"></textarea>
+          <div class="m lab" id="sw-l">Sticker colour</div>
+          <div class="sw" id="sw" role="group" aria-labelledby="sw-l"></div>
+          <button type="button" class="btn blue full" id="apply">Apply changes</button>
+          <p class="okm" id="ap" role="status"></p>
+        </div>
+        <button type="button" class="btn dark full" data-go="4">Continue to download</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-s="4" hidden>
+    <div class="g2">
+      <div class="card stage"><div class="cv" id="fwrap"><canvas id="fcv" aria-label="Final sticker preview"></canvas></div></div>
+      <div class="card ed">
+        <h2>Download settings</h2>
+        <label for="ff" class="m b">File format</label>
+        <select id="ff"><option value="png">PNG — Best for digital use</option><option value="jpg">JPG — Smaller file size</option><option value="pdf">PDF — Print ready</option></select>
+        <label for="dpi" class="m b">Image resolution</label>
+        <select id="dpi"><option value="150">Standard resolution — 150 DPI</option><option value="300" selected>High resolution — 300 DPI</option></select>
+        <label class="tr" id="trl"><input type="checkbox" id="tr"/><span><b>Transparent background</b><small>Best for logos and flexible placement.</small></span></label>
+        <button type="button" class="btn blue full" id="dl">Download sticker</button>
+        <p class="note l" id="fn">Your file will be saved in PNG format.</p>
+        <p class="okbox" id="ok" role="status">✓ Your sticker is ready to export.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="./assets/sticker.js"></script>
+</body>
+</html>
