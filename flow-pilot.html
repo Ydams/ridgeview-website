@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>FlowPilot Showcase by Ridgeview Innovations Hub Ltd</title>
+    <meta name="description" content="See how FlowPilot flags a mismatch between a supplier invoice and a purchase order, explains the likely cause and recommends the next action."/>
+    <meta name="robots" content="index, follow"/>
+    <link rel="canonical" href="https://ridgeviewinnovations.com/flow-pilot"/>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="Ridgeview Innovations Hub Ltd"/>
+    <meta property="og:title" content="FlowPilot Showcase by Ridgeview Innovations Hub Ltd"/>
+    <meta property="og:description" content="See how FlowPilot flags a mismatch between a supplier invoice and a purchase order and recommends the next action."/>
+    <meta property="og:url" content="https://ridgeviewinnovations.com/flow-pilot"/>
+    <meta property="og:image" content="https://ridgeviewinnovations.com/Neural%20Leaf.png"/>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@800,700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/shared.css"/>
+    <link rel="stylesheet" href="assets/flow-pilot.css"/>
+    </head>
+    <body>
+        <nav id="navbar">
+            <a href="./" class="logo">
+                <img src="Neural Leaf.png" alt="Ridgeview Innovations Hub" class="logo-img"/>
+                <div class="ltext">
+                <strong>Ridgeview Innovations Hub</strong>
+                <small>RC No. 9393238 · Incorporated 2026</small>
+                </div>
+            </a>
+            <ul class="nav-links"><li><a href="./" data-nav="index.html" class="">Home</a></li><li><a href="about" data-nav="about.html" class="">About <svg class="chev" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a><div class="dropdown"><a href="about">About Us</a><a href="careers">Careers</a><a href="teachos">TeachOS</a><a href="flow-pilot">Flow Pilot</a></div></li><li><a href="programs" data-nav="programs.html" class="">Programs <svg class="chev" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a><div class="dropdown"><a href="programs#uiux">UI/UX Design</a><a href="programs#swe">Software Engineering</a><a href="programs#data">Data Analysis</a><a href="programs#cyber">Cybersecurity</a><a href="programs#marketing">Digital Marketing</a><a href="programs#ai">AI Tools & No-Code</a><a href="programs" class="dd-view-all">View All Programs</a></div></li><li><a href="services" data-nav="services.html" class="">Services</a></li><li><a href="flow-pilot-home.html">FlowPilot</a></li><li><a href="community" data-nav="community.html" class="">Community <svg class="chev" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a><div class="dropdown"><a href="community">Community</a><a href="schools-partnership">Schools Partnership</a></div></li><li><a href="blog" data-nav="blog.html" class="">Insights</a></li><li><a href="contact" data-nav="contact.html" class="">Contact</a></li></ul>
+            <a href="programs" class="nav-cta">Start Learning →</a>
+            <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+        <a href="./" onclick="toggleMenu()">Home</a><a href="about" onclick="toggleMenu()">About</a><a class="mm-sub" href="about" onclick="toggleMenu()">About Us</a><a class="mm-sub" href="careers" onclick="toggleMenu()">Careers</a><a class="mm-sub" href="teachos" onclick="toggleMenu()">TeachOS</a><a class="mm-sub" href="flow-pilot" onclick="toggleMenu()">Flow Pilot</a><a href="programs" onclick="toggleMenu()">Programs</a><a class="mm-sub" href="programs#uiux" onclick="toggleMenu()">UI/UX Design</a><a class="mm-sub" href="programs#swe" onclick="toggleMenu()">Software Engineering</a><a class="mm-sub" href="programs#data" onclick="toggleMenu()">Data Analysis</a><a class="mm-sub" href="programs#cyber" onclick="toggleMenu()">Cybersecurity</a><a class="mm-sub" href="programs#marketing" onclick="toggleMenu()">Digital Marketing</a><a class="mm-sub" href="programs#ai" onclick="toggleMenu()">AI Tools & No-Code</a><a href="services" onclick="toggleMenu()">Services</a><a href="flow-pilot-home.html" onclick="toggleMenu()">FlowPilot</a><a href="community" onclick="toggleMenu()">Community</a><a class="mm-sub" href="community" onclick="toggleMenu()">Community</a><a class="mm-sub" href="schools-partnership" onclick="toggleMenu()">Schools Partnership</a><a href="blog" onclick="toggleMenu()">Insights</a><a href="contact" onclick="toggleMenu()">Contact</a>
+        <a href="programs" class="nav-cta" onclick="toggleMenu()">Start Learning →</a>
+        </div>
+
+
+        <main class="fp-page">
+        <div class="fp-window">
+
+            <div class="fp-topbar">
+            <div class="fp-brand">FlowPilot</div>
+            <ul class="fp-toplinks">
+                <li><span>Dashboard</span></li>
+                <li><span class="is-active" aria-current="page">Discrepancy Alerts</span></li>
+            </ul>
+            <div class="fp-user">Admin User</div>
+            </div>
+
+            <div class="fp-body">
+            <aside class="fp-side" aria-label="FlowPilot workspace">
+                <p class="fp-side-label">Workspace</p>
+                <ul class="fp-side-list">
+                <li><span>Dashboard</span></li>
+                <li><span>Documents</span></li>
+                <li><span>Discrepancy Alerts</span></li>
+                <li><span>Suppliers</span></li>
+                <li><span>Approval Centre</span></li>
+                <li><span>Reports</span></li>
+                </ul>
+            </aside>
+
+            <div class="fp-main">
+                <h1>Discrepancy Alert</h1>
+                <p class="fp-lead">Review the issue identified by FlowPilot and choose the appropriate next action.</p>
+
+                <section class="fp-card fp-alert" aria-labelledby="fp-alert-title">
+                <div class="fp-alert-info">
+                    <span class="fp-badge">Action required</span>
+                    <h2 id="fp-alert-title">Invoice amount does not match purchase order</h2>
+                    <p class="fp-meta-line">Supplier: Greenfield Supplies Ltd. <span aria-hidden="true">&bull;</span> Invoice: INV-2048</p>
+                </div>
+                <div class="fp-alert-amount">
+                    <p class="fp-amount">&#8358;45,000</p>
+                    <p class="fp-amount-label">Amount in dispute</p>
+                </div>
+                </section>
+
+                <div class="fp-row">
+                <section class="fp-card fp-compare" aria-labelledby="fp-compare-title">
+                    <h2 id="fp-compare-title">Document Comparison</h2>
+                    <div class="fp-compare-cols">
+                    <div>
+                        <p class="fp-label">Purchase order</p>
+                        <p class="fp-value">&#8358;450,000</p>
+                    </div>
+                    <div>
+                        <p class="fp-label">Supplier invoice</p>
+                        <p class="fp-value fp-value-alert">&#8358;495,000</p>
+                    </div>
+                    </div>
+                    <p class="fp-note">Difference: Supplier invoice is &#8358;45,000 higher than the approved purchase order.</p>
+                </section>
+
+                <section class="fp-card fp-invest" aria-labelledby="fp-invest-title">
+                    <h2 id="fp-invest-title">FlowPilot Investigation</h2>
+                    <p class="fp-label fp-label-green">Potential cause identified</p>
+                    <p class="fp-text">The invoice may include an additional delivery charge that is not listed on the purchase order.</p>
+                    <p class="fp-note">Suggested cause &mdash; supplier confirmation required.</p>
+                </section>
+                </div>
+
+                <section class="fp-card fp-action" aria-labelledby="fp-action-title">
+                <h2 id="fp-action-title">Recommended Action</h2>
+                <p class="fp-text">Request supplier clarification for the additional &#8358;45,000 delivery charge before approving payment.</p>
+                <p class="fp-note">No payment changes will be made until an authorised user approves the next action.</p>
+                <div class="fp-actions">
+                    <button type="button" class="fp-btn fp-btn-primary">Request Clarification</button>
+                    <button type="button" class="fp-btn fp-btn-outline">Escalate for Review</button>
+                </div>
+                </section>
+
+                <p class="fp-foot">Flagged by FlowPilot AI <span aria-hidden="true">&bull;</span> 26 Nov 2026 <span aria-hidden="true">&bull;</span> Review status: Pending</p>
+            </div>
+            </div>
+
+        </div>
+        </main>
+
+        <footer>
+        <div class="fg-grid">
+            <div class="fbrand">
+            <a href="./" class="logo" style="margin-bottom:16px;display:flex;align-items:center;gap:10px">
+                <img src="Neural Leaf.png" alt="Ridgeview Innovations Hub" class="logo-img-footer"/>
+                <div class="ltext">
+                <strong style="color:#fff;font-family:var(--font-body);font-size:15px;font-weight:700;display:block">Ridgeview Innovations Hub</strong>
+                <small style="color:rgba(255,255,255,.4);font-size:11px">Where Tech Talent Meets Real-World Innovation</small>
+                </div>
+            </a>
+            <p>A CAC-registered digital skills academy and IT solutions agency. Empowering Nigeria's next generation of tech talent.</p>
+            <div class="freg">RC No. 9393238 <span>·</span> CAMA 2020 <span>·</span> Lagos, Nigeria</div>
+            </div>
+            <div class="fcol">
+            <h5>Programs</h5>
+            <a href="programs#uiux">UI/UX Design</a>
+            <a href="programs#swe">Software Engineering</a>
+            <a href="programs#data">Data Analysis</a>
+            <a href="programs#cyber">Cybersecurity</a>
+            <a href="programs#marketing">Digital Marketing</a>
+            <a href="programs#ai">AI &amp; No-Code</a>
+            </div>
+            <div class="fcol">
+            <h5>Services</h5>
+            <a href="services#web">Website Development</a>
+            <a href="services#design">UI/UX &amp; Branding</a>
+            <a href="services#security">IT Consulting</a>
+            <a href="services#security">Cybersecurity Audit</a>
+            <a href="services#support">Maintenance &amp; Support</a>
+            </div>
+            <div class="fcol">
+            <h5>Company</h5>
+            <a href="about">About Us</a>
+            <a href="community">Community</a>
+            <a href="schools-partnership">Schools Partnership</a>
+            <a href="blog">Insights</a>
+            <a href="careers">Careers</a>
+            <a href="teachos" title="TeachOS: AI lesson notes for Nigerian teachers">TeachOS</a>
+            <a href="flow-pilot">Flow Pilot</a>
+            </div>
+            <div class="fcol">
+            <h5>Get In Touch</h5>
+            <a href="contact">Contact Us</a>
+            <a href="contact">Partner With Us</a>
+            <a href="programs">Enroll Now</a>
+            </div>
+        </div>
+        <div class="fbot">
+            <p>© 2026 Ridgeview Innovations Hub Ltd. All rights reserved. RC No. 9393238.</p>
+            <div class="socials">
+            <a href="https://www.facebook.com/share/185Uu96pCo/" target="_blank" rel="noopener" class="slink" title="Facebook">
+                <svg viewBox="0 0 24 24"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/ridgeview_innovations_hub?igsh=MnhsZ2s3M3ppMG14" target="_blank" rel="noopener" class="slink" title="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://x.com/RidgeviewHub" target="_blank" rel="noopener" class="slink" title="X (Twitter)">𝕏</a>
+            <a href="https://www.linkedin.com/company/ridgeview-innovations-hub/" target="_blank" rel="noopener" class="slink" title="LinkedIn">in</a>
+            </div>
+        </div>
+        </footer><script src="assets/shared.js"></script>
+    <script src="assets/track.js"></script>
+</body>
+</html>

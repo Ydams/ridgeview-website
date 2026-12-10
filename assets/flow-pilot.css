@@ -1,0 +1,243 @@
+/* ============================================================
+   FlowPilot showcase page
+   Loaded after assets/shared.css. All classes use the .fp- prefix
+   so nothing here can clash with the shared styles.
+   Colours below were read from the desktop screenshot, confirm
+   exact hex values against Figma when access is available.
+   ============================================================ */
+:root{
+  --fp-ink:#0f1a3a;
+  --fp-muted:#64708a;
+  --fp-line:#e4e8f1;
+  --fp-bg:#f7f8fc;
+  --fp-blue:#3461f2;
+  --fp-blue-dark:#2850d8;
+  --fp-orange:#e8662d;
+  --fp-badge-bg:#fff0e3;
+  --fp-badge-ink:#c2540a;
+  --fp-green:#0f9a76;
+  --fp-warn:#b45309;
+}
+
+.fp-page{
+  padding:calc(var(--nav-h) + 36px) 4% 72px;
+  background:var(--cream);
+}
+
+/* ---------- Window frame ---------- */
+.fp-window{
+  max-width:1180px;
+  margin:0 auto;
+  background:#fff;
+  border:1px solid var(--fp-line);
+  border-radius:14px;
+  box-shadow:0 18px 48px rgba(15,26,58,.10);
+  overflow:hidden;
+  color:var(--fp-ink);
+  font-family:var(--font-body);
+}
+.fp-window h1,
+.fp-window h2{
+  font-family:var(--font-body);
+  color:var(--fp-ink);
+  letter-spacing:-.01em;
+}
+
+/* ---------- Top bar ---------- */
+.fp-topbar{
+  display:grid;
+  grid-template-columns:190px 1fr auto;
+  align-items:center;
+  height:62px;
+  padding:0 32px;
+  background:#fff;
+  border-bottom:1px solid var(--fp-line);
+}
+.fp-brand{font-size:19px;font-weight:700;color:var(--fp-ink);letter-spacing:-.01em}
+.fp-toplinks{display:flex;gap:22px;font-size:13.5px;color:var(--fp-muted)}
+.fp-toplinks .is-active{color:var(--fp-blue);font-weight:500}
+.fp-user{font-size:13px;font-weight:500;color:var(--fp-ink)}
+
+/* ---------- Layout ---------- */
+.fp-body{display:grid;grid-template-columns:200px 1fr;min-height:640px}
+
+.fp-side{
+  padding:28px 20px;
+  background:#fff;
+  border-right:1px solid var(--fp-line);
+}
+.fp-side-label{
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--fp-muted);
+  margin-bottom:14px;
+}
+.fp-side-list{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--fp-muted)}
+.fp-side-list li span{display:block;padding:8px 0}
+
+.fp-main{
+  padding:32px 32px 36px;
+  background:var(--fp-bg);
+  min-width:0;
+}
+.fp-main h1{font-size:26px;font-weight:700;line-height:1.2;margin-bottom:8px}
+.fp-lead{font-size:14px;color:var(--fp-ink);margin-bottom:32px}
+
+/* ---------- Cards ---------- */
+.fp-card{
+  padding:22px;
+  background:#fff;
+  border:1px solid var(--fp-line);
+  border-radius:12px;
+}
+.fp-card h2{font-size:15px;font-weight:600;line-height:1.3}
+
+.fp-label{
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--fp-muted);
+}
+.fp-label-green{color:var(--fp-green);font-weight:600;margin:16px 0 10px}
+.fp-text{font-size:13px;line-height:1.55;color:var(--fp-muted)}
+.fp-note{font-size:12px;line-height:1.5;color:var(--fp-warn)}
+
+/* Alert summary */
+.fp-alert{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:24px;
+  margin-bottom:22px;
+}
+.fp-badge{
+  display:inline-block;
+  padding:5px 10px;
+  margin-bottom:12px;
+  border-radius:6px;
+  background:var(--fp-badge-bg);
+  color:var(--fp-badge-ink);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.fp-alert h2{font-size:19px;font-weight:600;margin-bottom:12px}
+.fp-meta-line{font-size:12.5px;color:var(--fp-muted)}
+.fp-alert-amount{text-align:right;flex-shrink:0;padding-top:8px}
+.fp-amount{font-size:25px;font-weight:700;line-height:1.1;color:var(--fp-orange);margin-bottom:12px}
+.fp-amount-label{font-size:12px;color:var(--fp-muted)}
+
+/* Comparison + investigation row */
+.fp-row{
+  display:grid;
+  grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);
+  gap:16px;
+  margin-bottom:22px;
+}
+.fp-compare,.fp-invest{display:flex;flex-direction:column}
+.fp-compare-cols{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+  margin:20px 0 34px;
+}
+.fp-compare-cols .fp-label{margin-bottom:10px}
+.fp-value{font-size:20px;font-weight:700;color:var(--fp-ink)}
+.fp-value-alert{color:var(--fp-orange)}
+.fp-compare .fp-note,
+.fp-invest .fp-note{margin-top:auto}
+.fp-invest h2{font-size:13.5px}
+.fp-invest .fp-text{margin-bottom:28px}
+
+/* Recommended action */
+.fp-action{margin-bottom:22px}
+.fp-action h2{font-size:18px;margin-bottom:10px}
+.fp-action .fp-note{margin-top:22px}
+.fp-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+
+.fp-btn{
+  font-family:var(--font-body);
+  font-size:13px;
+  font-weight:500;
+  line-height:1;
+  padding:14px 34px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.fp-btn-primary{background:var(--fp-blue);border:1px solid var(--fp-blue);color:#fff}
+.fp-btn-primary:hover{background:var(--fp-blue-dark);border-color:var(--fp-blue-dark)}
+.fp-btn-outline{background:#fff;border:1px solid #d3d9e6;color:var(--fp-ink)}
+.fp-btn-outline:hover{border-color:var(--fp-blue);color:var(--fp-blue)}
+
+.fp-foot{font-size:11.5px;color:var(--fp-muted)}
+
+/* ============ Responsive ============ */
+@media(max-width:1024px){
+  .fp-body{grid-template-columns:170px 1fr}
+  .fp-topbar{grid-template-columns:160px 1fr auto;padding:0 24px}
+  .fp-main{padding:28px 24px 32px}
+  .fp-side{padding:24px 16px}
+}
+
+@media(max-width:860px){
+  .fp-row{grid-template-columns:1fr}
+  .fp-compare-cols{margin-bottom:26px}
+  .fp-invest .fp-text{margin-bottom:20px}
+}
+
+/* Tablet and phone, sidebar becomes a scrolling strip above the content */
+@media(max-width:760px){
+  .fp-page{padding:calc(var(--nav-h) + 20px) 3% 56px}
+  .fp-window{border-radius:12px}
+  .fp-topbar{
+    grid-template-columns:1fr auto;
+    height:56px;
+    padding:0 18px;
+  }
+  .fp-toplinks{display:none}
+  .fp-body{grid-template-columns:1fr;min-height:0}
+  .fp-side{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:12px 18px;
+    border-right:0;
+    border-bottom:1px solid var(--fp-line);
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .fp-side-label{display:none}
+  .fp-side-list{flex-direction:row;gap:6px}
+  .fp-side-list li span{
+    padding:8px 14px;
+    white-space:nowrap;
+    border:1px solid var(--fp-line);
+    border-radius:999px;
+    background:var(--fp-bg);
+    font-size:13px;
+  }
+  .fp-main{padding:24px 18px 28px}
+  .fp-main h1{font-size:23px}
+  .fp-lead{margin-bottom:24px}
+}
+
+@media(max-width:560px){
+  .fp-card{padding:18px}
+  .fp-alert{flex-direction:column;gap:18px}
+  .fp-alert-amount{text-align:left;padding-top:0}
+  .fp-alert h2{font-size:17px}
+  .fp-compare-cols{gap:14px}
+  .fp-value{font-size:18px}
+  .fp-actions{flex-direction:column;gap:12px;margin-top:28px}
+  .fp-btn{width:100%;padding:16px 20px}
+  .fp-foot{line-height:1.6}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .fp-btn{transition:none}
+}

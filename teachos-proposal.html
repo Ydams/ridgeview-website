@@ -479,5 +479,16 @@ small{display:block;font:700 8.4px var(--sans);letter-spacing:.18em;color:var(--
 })();
 
 </script>
+<script>
+(function () {
+  var doc = document.querySelector('.doc');
+  function fit() {
+    var width = document.documentElement.clientWidth;
+    doc.style.zoom = width < 820 ? (width - 16) / 794 : '';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+})();
+</script>
 </body>
 </html>
