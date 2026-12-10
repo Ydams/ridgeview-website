@@ -775,3 +775,9 @@ body.rva-locked{overflow:hidden}
 
 /* QA: stop the fixed nav shaking while the page scrolls */
 nav#navbar,body>nav:first-of-type{backdrop-filter:none;-webkit-backdrop-filter:none;background:#f7f9ff;transform:translateZ(0);backface-visibility:hidden}
+
+/* QA: the full menu does not fit below 1200px, so use the menu button there */
+@media (min-width:901px) and (max-width:1199px){
+  #navbar .nav-links,#navbar>.nav-cta{display:none}
+  .hamburger{display:flex}
+}
