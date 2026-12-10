@@ -376,3 +376,8 @@ section[id],main[id]{scroll-margin-top:72px}
   html{scroll-behavior:auto}
   .btn{transition:none}
 }
+
+/* QA: keep the hero dashboard from being cut off on small laptops and landscape tablets */
+@media (min-width:861px) and (max-width:1199px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+}
