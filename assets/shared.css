@@ -772,3 +772,6 @@ body.rva-locked{overflow:hidden}
 .tos-mod-prev:hover{background:#E5EEE9}
 .tos-mod-hint{margin-top:14px;font-family:var(--font-body);font-size:12.5px;line-height:1.5;color:var(--muted);text-align:center}
 @media(max-width:520px){.tos-mod-row{grid-template-columns:1fr}.tos-mod-p{padding:26px 20px 22px}}
+
+/* QA: stop the fixed nav shaking while the page scrolls */
+nav#navbar,body>nav:first-of-type{backdrop-filter:none;-webkit-backdrop-filter:none;background:#f7f9ff;transform:translateZ(0);backface-visibility:hidden}

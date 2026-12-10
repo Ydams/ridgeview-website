@@ -381,3 +381,6 @@ section[id],main[id]{scroll-margin-top:72px}
 @media (min-width:861px) and (max-width:1199px){
   .hero-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* QA: stop the sticky header shaking while the page scrolls */
+.hd{transform:translateZ(0);backface-visibility:hidden}
