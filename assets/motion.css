@@ -1,0 +1,68 @@
+/* Site-wide motion layer. Everything here is disabled for prefers-reduced-motion. */
+
+/* scroll progress bar */
+.mo-progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:9999;background:linear-gradient(90deg,var(--brand),var(--accent));transform:scaleX(0);transform-origin:left;pointer-events:none}
+
+/* smoother, staggered reveal (stagger via --d set in motion.js) */
+body.js-ready .fade-up{transition:opacity .7s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+body.js-ready .fade-up.mo-settled{transition:transform .3s ease,box-shadow .3s ease,background .3s,border-color .3s,opacity .3s}
+
+/* animated page-header orbs */
+.page-header::after{content:'';position:absolute;left:-80px;bottom:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,43,.35),transparent 70%);animation:moFloat 9s ease-in-out infinite}
+.page-header::before{animation:moFloat 11s ease-in-out infinite reverse}
+@keyframes moFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,-22px)}}
+.page-header .stag,.page-header h1,.page-header p{animation:moRise .8s cubic-bezier(.2,.7,.2,1) both}
+.page-header h1{animation-delay:.1s}
+.page-header p{animation-delay:.2s}
+@keyframes moRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* cards: icon motion + cursor spotlight + anchor highlight */
+.pc{scroll-margin-top:calc(var(--nav-h) + 24px)}
+.pc::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(0,74,173,.09),transparent 70%)}
+.pc:hover::before{opacity:1}
+.pc .pico{transition:transform .35s cubic-bezier(.2,1.2,.4,1),background .3s}
+.pc:hover .pico{transform:rotate(-8deg) scale(1.1);background:var(--accent)}
+.pc:target{animation:moPulse 1.8s ease}
+@keyframes moPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,43,0)}30%{box-shadow:0 0 0 6px rgba(255,107,43,.35)}}
+.step,.avb,.gc,.pb-card,.citem{transition:transform .3s ease,box-shadow .3s ease}
+.step:hover,.avb:hover,.gc:hover,.pb-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,30,80,.12)}
+.snum{transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.step:hover .snum{transform:scale(1.15) rotate(-6deg)}
+
+/* buttons: shine sweep */
+.btn-primary,.btn-white,.nav-cta,.fsub{position:relative;overflow:hidden}
+.btn-primary::after,.btn-white::after,.nav-cta::after,.fsub::after{content:'';position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn-primary:hover::after,.btn-white:hover::after,.nav-cta:hover::after,.fsub:hover::after{left:130%}
+.btn-primary:active,.btn-white:active,.fsub:active,.pc-apply:active{transform:scale(.97)}
+
+/* nav link underline slide */
+.nav-links>li>a{position:relative}
+.nav-links>li>a:not(.active)::after{content:'';position:absolute;left:12px;right:12px;bottom:5px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s ease;transform-origin:left}
+.nav-links>li>a:not(.active):hover::after{transform:scaleX(1)}
+
+/* FAQ accordion (markup built by motion.js) */
+.faq-item{padding:0;overflow:hidden;transition:box-shadow .3s ease,border-color .3s ease,transform .3s ease;position:relative}
+.faq-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);transform:scaleY(0);transition:transform .3s ease;transform-origin:top}
+.faq-item.open{border-color:rgba(0,74,173,.3);box-shadow:0 14px 34px rgba(0,30,80,.1)}
+.faq-item.open::before{transform:scaleY(1)}
+.faq-item:not(.open):hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,30,80,.08)}
+.faq-q{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 24px}
+.faq-q:focus-visible{outline:2.5px solid var(--accent);outline-offset:-3px;border-radius:var(--r)}
+.faq-q h4{margin:0;font-size:16px;color:var(--ink-dark);transition:color .2s}
+.faq-item.open .faq-q h4,.faq-q:hover h4{color:var(--brand)}
+.faq-ico{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--brand-light);color:var(--brand);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.2,1.2,.4,1),background .25s,color .25s}
+.faq-ico svg{width:15px;height:15px}
+.faq-item.open .faq-ico{transform:rotate(45deg);background:var(--accent);color:#fff}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a-in{overflow:hidden;min-height:0}
+.faq-a-in p{padding:0 24px 22px;opacity:0;transform:translateY(-6px);transition:opacity .3s ease .05s,transform .3s ease .05s}
+.faq-item.open .faq-a-in p{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  .mo-progress{display:none}
+  .page-header::before,.page-header::after,.page-header .stag,.page-header h1,.page-header p,.pc:target{animation:none!important}
+  body.js-ready .fade-up{transition:none!important;opacity:1!important;transform:none!important}
+  .faq-a,.faq-a-in p,.faq-ico,.faq-item{transition:none!important}
+  .btn-primary::after,.btn-white::after,.nav-cta::after,.fsub::after{display:none}
+}
