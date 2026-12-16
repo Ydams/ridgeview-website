@@ -14,7 +14,7 @@
   if (window.__rvEnroll) return;
   window.__rvEnroll = true;
 
-  var ENDPOINT = 'https://formspree.io/f/xeozzydb';
+  var ENDPOINT = 'https://formspree.io/f/xdezdgoq';
   var WA = '2348108991625';
 
   var COMMON_HOW = ['Instagram', 'WhatsApp', 'X (Twitter)', 'LinkedIn', 'Facebook', 'Friend or family', 'Google search', 'Event or school', 'Other'];
