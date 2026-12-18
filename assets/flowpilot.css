@@ -323,7 +323,8 @@ html:has(body.fp-page){scroll-padding-top:84px}
 .fp-foot-bot{max-width:1200px;margin:0 auto;padding:18px 24px 24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:16px;font-size:12px}
 .fp-foot-m{padding:48px 20px 28px;text-align:center}
 .fp-foot-m p{margin:14px auto 0;font-size:13px;line-height:1.6;max-width:320px}
-.fp-foot-links{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+.fp-foot-links{display:flex;flex-direction:column;gap:0;margin-top:26px}
+.fp-foot-links a{padding:6px 0}  /* same spacing as before, but each link is a 29px tall tap target instead of 17px */
 
 @media(max-width:1024px){
   .fp-page nav.fp-nav{gap:18px}
