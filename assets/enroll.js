@@ -125,7 +125,7 @@
               '<div class="fg"><label for="enrEmail">Email</label><input id="enrEmail" name="email" type="email" autocomplete="email" required></div>' +
             '</div>' +
             '<div class="frow">' +
-              '<div class="fg"><label for="enrPhone">Phone (WhatsApp)</label><input id="enrPhone" name="Phone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000" required></div>' +
+              '<div class="fg"><label for="enrPhone">Phone (WhatsApp)</label><input id="enrPhone" name="Phone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000" required pattern="[0-9+\\(\\)\\s\\-]{7,20}" title="Enter a phone number, e.g. +234 801 234 5678"></div>' +
               '<div class="fg"><label for="enrLoc">City / State</label><input id="enrLoc" name="Location" type="text" placeholder="e.g. Ikeja, Lagos" required></div>' +
             '</div>' +
             '<div class="enr-sec enr-sec-course">About your course</div>' +

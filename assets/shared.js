@@ -1,8 +1,19 @@
 // ===== Mobile menu =====
 function toggleMenu(){
-  document.getElementById('mobileMenu').classList.toggle('open');
-  document.body.classList.toggle('menu-open');
+  var menu = document.getElementById('mobileMenu');
+  var open = menu.classList.toggle('open');
+  document.body.classList.toggle('menu-open', open);
+  var btn = document.querySelector('.hamburger');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
+document.addEventListener('keydown', function(e){
+  var menu = document.getElementById('mobileMenu');
+  if (e.key === 'Escape' && menu && menu.classList.contains('open')) toggleMenu();
+});
+document.addEventListener('DOMContentLoaded', function(){
+  var btn = document.querySelector('.hamburger');
+  if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'mobileMenu'); }
+});
 
 // ===== Nav scroll shadow =====
 window.addEventListener('scroll', function(){
@@ -13,8 +24,14 @@ window.addEventListener('scroll', function(){
 // ===== Active nav link (based on current filename) =====
 (function(){
   var path = window.location.pathname.split('/').pop() || 'index.html';
+  if (path.indexOf('.') === -1) path += '.html';   // clean URLs: /about -> about.html
+  var page = path.replace('.html', '');
   document.querySelectorAll('[data-nav]').forEach(function(el){
-    if (el.getAttribute('data-nav') === path) el.classList.add('active');
+    var li = el.parentNode;
+    var inDropdown = li && li.querySelector && Array.prototype.some.call(li.querySelectorAll('.dropdown a'), function(a){
+      return a.getAttribute('href').split('#')[0].replace('.html', '') === page;
+    });
+    if (el.getAttribute('data-nav') === path || inDropdown) el.classList.add('active');
   });
 })();
 
@@ -125,7 +142,10 @@ function submitNewsletter(form){
       form_name: 'Newsletter Signup'
     })
   })
-  .then(function(res){ return res.json(); })
+  .then(function(res){
+    if (!res.ok) throw new Error('Newsletter signup failed');
+    return res.json().catch(function(){ return {}; });
+  })
   .then(function(){
     btn.textContent = '✓ Subscribed';
     btn.style.background = '#1a6b45';
@@ -652,20 +672,20 @@ function submitNewsletter(form){
             '<input type="hidden" name="_subject" value="New Job Application">' +
             '<input type="hidden" name="form_name" value="Job Application">' +
             '<div class="fg">' +
-              '<label>Role you are applying for</label>' +
-              '<input type="text" name="Role" readonly required>' +
+              '<label for="rva-role">Role you are applying for</label>' +
+              '<input id="rva-role" type="text" name="Role" readonly required>' +
             '</div>' +
             '<div class="frow">' +
-              '<div class="fg"><label>Full name</label><input type="text" name="Full name" required placeholder="Your full name"></div>' +
-              '<div class="fg"><label>Email</label><input type="email" name="email" required placeholder="you@email.com"></div>' +
+              '<div class="fg"><label for="rva-name">Full name</label><input id="rva-name" type="text" name="Full name" required placeholder="Your full name"></div>' +
+              '<div class="fg"><label for="rva-email">Email</label><input id="rva-email" type="email" name="email" required placeholder="you@email.com"></div>' +
             '</div>' +
             '<div class="frow">' +
-              '<div class="fg"><label>Phone / WhatsApp</label><input type="tel" name="Phone" required placeholder="+234 800 000 0000"></div>' +
-              '<div class="fg"><label>Portfolio, LinkedIn or CV link</label><input type="url" name="CV or portfolio link" placeholder="https://"></div>' +
+              '<div class="fg"><label for="rva-phone">Phone / WhatsApp</label><input id="rva-phone" type="tel" name="Phone" required pattern="[0-9+\\(\\)\\s\\-]{7,20}" title="Enter a phone number, e.g. +234 801 234 5678" placeholder="+234 800 000 0000"></div>' +
+              '<div class="fg"><label for="rva-link">Portfolio, LinkedIn or CV link</label><input id="rva-link" type="url" name="CV or portfolio link" placeholder="https://"></div>' +
             '</div>' +
             '<div class="fg">' +
-              '<label>Why are you a good fit?</label>' +
-              '<textarea name="Message" required placeholder="A short paragraph is enough — tell us what you have built or taught." style="min-height:104px"></textarea>' +
+              '<label for="rva-msg">Why are you a good fit?</label>' +
+              '<textarea id="rva-msg" name="Message" required placeholder="A short paragraph is enough — tell us what you have built or taught." style="min-height:104px"></textarea>' +
             '</div>' +
             '<button type="submit" class="fsub">Submit Application</button>' +
             '<div class="fstatus"></div>' +
