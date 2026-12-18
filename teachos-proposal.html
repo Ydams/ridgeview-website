@@ -444,7 +444,7 @@ small{display:block;font:700 8.4px var(--sans);letter-spacing:.18em;color:var(--
   }
 
   function fit() { // scale pages down on small screens (screen only)
-    var w = Math.min(1, (window.innerWidth - 24) / 794);
+    var w = Math.min(1, (document.documentElement.clientWidth - 24) / 794); // clientWidth: innerWidth grows on phones when the page overflows
     doc.style.zoom = w < 1 ? w : '';
   }
 
