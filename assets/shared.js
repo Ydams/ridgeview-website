@@ -1,3 +1,32 @@
+// ===== Privacy-conscious engagement tracking =====
+// Emits event names and page context only; never sends applicant form values.
+window.ridgeviewTrack = function (eventName, details) {
+  var payload = Object.assign({
+    event: eventName,
+    page_path: window.location.pathname,
+    event_time: new Date().toISOString()
+  }, details || {});
+
+  // Google Tag Manager can consume dataLayer events when configured by the owner.
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(payload);
+
+  // Also exposes a browser event for approved analytics integrations and QA.
+  window.dispatchEvent(new CustomEvent('ridgeview:analytics', { detail: payload }));
+};
+
+// Track all site Apply entry points, including the dedicated careers modal.
+document.addEventListener('click', function (event) {
+  var trigger = event.target.closest && event.target.closest(
+    '[data-apply], [data-rvj-apply], a[href^="apply"], .apply-button'
+  );
+  if (!trigger) return;
+  window.ridgeviewTrack('apply_button_click', {
+    apply_entry_point: trigger.getAttribute('data-apply') ||
+      trigger.getAttribute('data-rvj-apply') || trigger.getAttribute('href') || 'apply-button'
+  });
+});
+
 // ===== Mobile menu =====
 function toggleMenu(){
   document.getElementById('mobileMenu').classList.toggle('open');
@@ -600,10 +629,20 @@ function submitNewsletter(form){
       headers: { 'Accept': 'application/json' },
       body: new FormData(theForm)
     })
-    .then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (data) {
-        return { ok: res.ok, data: data };
-      });
+    .then(function(res){
+  return res.json().catch(function(){ return {}; }).then(function(data){
+    if (!res.ok) {
+      throw new Error('Newsletter submission failed.');
+    }
+    return data;
+  });
+})
+.then(function(){
+  if (typeof window.ridgeviewTrack === 'function') {
+    window.ridgeviewTrack('newsletter_submission_success', {
+      form_name: 'newsletter'
+    });
+  }
     })
     .then(function (result) {
       if (!result.ok) {
@@ -618,6 +657,12 @@ function submitNewsletter(form){
       btn.textContent = '✓ Application received';
       btn.style.background = '#1a6b45';
       setStatus('Thank you — your application is with our team. Shortlisted candidates are contacted within 5 working days.', '#1a6b45');
+      if (typeof window.ridgeviewTrack === 'function') {
+        window.ridgeviewTrack('submission_success', {
+          form_name: 'job_application',
+          role: roleValue || 'General Application'
+        });
+      }
       reset(6000);
     })
     .catch(function (err) {
